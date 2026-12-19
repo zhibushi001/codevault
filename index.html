@@ -10,30 +10,77 @@
     --brand:#4f46e5; --brand-soft:#eef2ff; --ok:#15803d; --ok-bg:#dcfce7;
     --bad:#b91c1c; --bad-bg:#fee2e2; --warn:#b45309; --warn-bg:#fef3c7;
     --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+    --shadow-lg:0 8px 24px rgba(16,24,40,.08);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
     background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
-  .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
-  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 24px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
   .title{display:flex;align-items:center;gap:12px}
-  .logo{width:38px;height:38px;border-radius:10px;background:var(--brand);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+  .logo{width:40px;height:40px;border-radius:11px;background:var(--brand);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;letter-spacing:-.5px}
   h1{font-size:20px;font-weight:650;letter-spacing:-.3px}
   .subtitle{color:var(--sub);font-size:13px;margin-top:2px}
   .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;
-    border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:.15s}
+    border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:.15s;
+    display:inline-flex;align-items:center;gap:6px}
   .btn:hover{border-color:#c7cad1;background:#fafafa}
   .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
   .btn.primary:hover{background:#4338ca}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .btn.sm{padding:6px 11px;font-size:12px}
+  svg.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
 
-  .section{margin-top:28px}
-  .section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  h2{font-size:15px;font-weight:600}
+  /* 顶部导航 */
+  .nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+  .nav button{border:0;background:none;padding:11px 16px;cursor:pointer;font-size:14px;
+    font-weight:500;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;
+    display:inline-flex;align-items:center;gap:7px}
+  .nav button:hover{color:var(--ink)}
+  .nav button.on{color:var(--brand);border-bottom-color:var(--brand)}
+  .tabpane{display:none}.tabpane.on{display:block}
+
+  /* 主界面 */
+  .hero{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;border-radius:16px;
+    padding:26px 28px;margin-bottom:20px;position:relative;overflow:hidden}
+  .hero h2{font-size:22px;font-weight:650;margin-bottom:6px;letter-spacing:-.4px}
+  .hero p{font-size:13px;opacity:.9;max-width:560px}
+  .hero .hb{position:absolute;right:-30px;top:-30px;width:180px;height:180px;opacity:.12}
+  .hero-stats{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+  .hero-stats .hs .k{font-size:12px;opacity:.8}
+  .hero-stats .hs .v{font-size:24px;font-weight:650;margin-top:2px}
+
+  .sec-hd{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}
+  h2.sec{font-size:15px;font-weight:600}
   .hint{color:var(--sub);font-size:12px}
 
+  .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;
+    cursor:pointer;transition:.18s;box-shadow:var(--shadow);text-align:left;display:block;width:100%;
+    font-family:inherit;color:inherit}
+  .app:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:#d5d8e0}
+  .app .ai{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    margin-bottom:14px}
+  .app .ai svg{width:21px;height:21px;stroke-width:1.9}
+  .app .at{font-size:14px;font-weight:600;margin-bottom:4px}
+  .app .ad{font-size:12px;color:var(--sub);line-height:1.5}
+  .app.c-blue .ai{background:#e0e7ff;color:#4338ca}
+  .app.c-teal .ai{background:#ccfbf1;color:#0f766e}
+  .app.c-amber .ai{background:#fef3c7;color:#b45309}
+  .app.c-purple .ai{background:#f3e8ff;color:#7e22ce}
+  .app.c-rose .ai{background:#ffe4e6;color:#be123c}
+  .app.c-slate .ai{background:#e2e8f0;color:#475569}
+
+  .tipbar{display:flex;align-items:flex-start;gap:10px;background:#fffbeb;border:1px solid #fde68a;
+    border-radius:10px;padding:12px 14px;margin-top:20px;font-size:12px;color:#92400e;line-height:1.6}
+  .tipbar svg{width:17px;height:17px;flex:none;margin-top:1px}
+
+  /* 通用卡片 */
+  .section{margin-top:24px}
+  .section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  h2{font-size:15px;font-weight:600}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:18px;box-shadow:var(--shadow)}
@@ -52,10 +99,11 @@
   .kv .v{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden;
     text-overflow:ellipsis;white-space:nowrap}
   .card-actions{display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-  .card-actions .btn{flex:1}
+  .card-actions .btn{flex:1;justify-content:center}
 
   .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;
     box-shadow:var(--shadow);overflow:hidden}
+  .panel.pad{padding:18px}
   .toolbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .toolbar .spacer{flex:1}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -75,8 +123,8 @@
   .tag.pub{background:#f3f4f6;color:var(--sub)}
   td.name a{color:var(--brand);text-decoration:none;font-weight:500}
   td.name a:hover{text-decoration:underline}
-  td.lang{color:var(--sub);font-size:12px}
-  td.date{color:var(--sub);font-size:12px;white-space:nowrap}
+  td.lang,td.date{color:var(--sub);font-size:12px}
+  td.date{white-space:nowrap}
   .empty{padding:48px 20px;text-align:center;color:var(--sub)}
   .empty .big{font-size:15px;color:var(--ink);margin-bottom:6px}
 
@@ -85,7 +133,7 @@
     align-items:center;justify-content:center;padding:20px;z-index:50}
   .mask.show{display:flex}
   .modal{background:#fff;border-radius:14px;width:100%;max-width:460px;padding:24px;
-    box-shadow:0 20px 40px rgba(0,0,0,.15)}
+    box-shadow:0 20px 40px rgba(0,0,0,.15);max-height:90vh;overflow:auto}
   .modal h3{font-size:16px;margin-bottom:4px}
   .modal .desc{color:var(--sub);font-size:12px;margin-bottom:18px}
   .field{margin-bottom:14px}
@@ -101,34 +149,26 @@
     opacity:0;transition:.25s;pointer-events:none;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.2)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .toast.err{background:#b91c1c}
-
   .footnote{margin-top:26px;color:var(--sub);font-size:11px;line-height:1.8;
     border-top:1px solid var(--line);padding-top:14px}
   .spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.4);
     border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:5px}
   @keyframes sp{to{transform:rotate(360deg)}}
 
-  /* 主标签页 */
-  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 0}
-  .tabs button{border:0;background:none;padding:11px 18px;cursor:pointer;font-size:14px;
-    font-weight:500;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
-  .tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
-  .tabpane{display:none}.tabpane.on{display:block}
-
   /* 统计条 */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
   .stat .k{color:var(--sub);font-size:12px}
   .stat .v{font-size:22px;font-weight:650;margin-top:4px}
+  .stat-sync{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
 
-  /* 备份配置行 */
   .bkform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .bkform .field{margin-bottom:0}
   .chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);cursor:pointer}
   .chk input{width:auto;accent-color:var(--brand)}
   .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
-  /* 进度条 */
+  /* 进度/任务 */
   .prog{height:7px;background:#eef0f3;border-radius:6px;overflow:hidden;margin:10px 0 6px}
   .prog > i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
   .jobcard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;background:var(--card)}
@@ -148,25 +188,44 @@
   .resitem .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
   .resitem .act{color:var(--sub);font-size:11px}
 
-  /* 分组 */
+  /* 分组与同步流向 */
   .grouphd{display:flex;align-items:center;gap:9px;margin:20px 0 10px;font-weight:600;font-size:14px}
   .grouphd:first-child{margin-top:0}
   .grouphd .gdot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
   .grouphd .gcount{font-size:11px;font-weight:500;color:var(--sub);background:#f3f4f6;padding:2px 8px;border-radius:20px}
   .groupbox{border-left:2px solid var(--brand-soft);padding-left:14px}
-
-  /* 同步流向 */
   .flow{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--brand-soft);
     border-radius:10px;margin-bottom:16px}
   .flow .node{flex:1;min-width:0}
   .flow .node .lbl{font-size:11px;color:var(--sub)}
   .flow .node .val{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .flow .arrow{font-size:18px;color:var(--brand);flex:none}
-  .flow .warn{font-size:11px;color:var(--warn);margin-top:4px}
-  .stat-sync{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+
+  .verify-res{margin-top:16px;padding:16px;border-radius:10px;border:1px solid var(--line);background:#fafbff}
+  .verify-res.ok{border-color:#bbf7d0;background:#f0fdf4}
+  .verify-res.bad{border-color:#fecaca;background:#fef2f2}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-size:12px}
+  .chip b{font-weight:600;color:var(--brand)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6l2 2"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/><path d="M17 7a7 7 0 0 1 0 10"/><path d="M7 17A7 7 0 0 1 7 7"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3 6h18v4H3z"/><path d="M5 10v10h14V10"/><path d="M9 14h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 15c2 1 3 2.5 3 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17v.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></symbol>
+  </defs>
+</svg>
+
 <div class="wrap">
   <header>
     <div class="title">
@@ -176,91 +235,180 @@
         <div class="subtitle">多平台代码仓库管理 · 数据仅存本机</div>
       </div>
     </div>
-    <button class="btn primary" onclick="openAdd()">+ 添加账号</button>
+    <button class="btn primary" onclick="openAdd()"><svg class="ic"><use href="#i-plus"/></svg>添加账号</button>
   </header>
 
-  <div class="tabs" id="mainTabs">
-    <button data-t="mgr" class="on">仓库管理</button>
-    <button data-t="sync">组内同步</button>
-    <button data-t="backup">备份与镜像</button>
+  <div class="nav" id="mainTabs">
+    <button data-t="home" class="on"><svg class="ic"><use href="#i-home"/></svg>主界面</button>
+    <button data-t="mgr"><svg class="ic"><use href="#i-folder"/></svg>仓库管理</button>
+    <button data-t="backup"><svg class="ic"><use href="#i-archive"/></svg>镜像备份</button>
+    <button data-t="sync"><svg class="ic"><use href="#i-sync"/></svg>组内同步</button>
+    <button data-t="tools"><svg class="ic"><use href="#i-layers"/></svg>工具箱</button>
   </div>
 
-  <div class="tabpane on" id="paneMgr">
-  <div class="section">
-    <div class="section-hd">
-      <h2>已配置账号</h2>
-      <span class="hint">token 从环境变量读取，仅显示脱敏信息</span>
-    </div>
-    <div class="grid" id="accountGrid"></div>
-  </div>
-
-  <div class="section">
-    <div class="section-hd">
-      <h2>仓库列表</h2>
-      <span class="hint" id="repoMeta">先在上面点「查看仓库」</span>
-    </div>
-    <div class="panel">
-      <div class="toolbar">
-        <div class="seg" id="filterSeg">
-          <button data-f="all" class="on">全部</button>
-          <button data-f="private">私密</button>
-          <button data-f="public">公开</button>
-        </div>
-        <input type="text" id="search" placeholder="搜索仓库名..." oninput="renderRepos()">
-        <div class="spacer"></div>
-        <span class="hint" id="count"></span>
-      </div>
-      <div id="repoArea">
-        <div class="empty"><div class="big">还没有加载仓库</div>点击某个账号的「查看仓库」按钮</div>
+  <!-- ============ 主界面 ============ -->
+  <div class="tabpane on" id="paneHome">
+    <div class="hero">
+      <svg class="hb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><use href="#i-archive"/></svg>
+      <h2>你好，欢迎回来</h2>
+      <p>把分散在各平台的仓库收拢到一个入口。token 只从环境变量读取，所有数据留在这台电脑上。</p>
+      <div class="hero-stats">
+        <div class="hs"><div class="k">已配置账号</div><div class="v" id="hAccounts">0</div></div>
+        <div class="hs"><div class="k">公司分组</div><div class="v" id="hGroups">0</div></div>
+        <div class="hs"><div class="k">本地镜像</div><div class="v" id="hMirrors">0</div></div>
+        <div class="hs"><div class="k">备份次数</div><div class="v" id="hBackups">0</div></div>
       </div>
     </div>
-  </div>
-  </div><!-- /paneMgr -->
 
-  <div class="tabpane" id="paneSync">
-    <div class="stat-sync">
-      <div class="stat"><div class="k">分组数</div><div class="v" id="stGroups">0</div></div>
-      <div class="stat"><div class="k">本地同步暂存镜像</div><div class="v" id="stStaging">0</div></div>
+    <div class="sec-hd"><h2 class="sec">功能入口</h2><span class="hint">点击卡片进入对应功能</span></div>
+    <div class="apps">
+      <button class="app c-blue" onclick="switchTab('mgr')">
+        <div class="ai"><svg class="ic"><use href="#i-folder"/></svg></div>
+        <div class="at">仓库管理</div><div class="ad">查看账号、验证连接、浏览全部仓库</div>
+      </button>
+      <button class="app c-teal" onclick="switchTab('backup')">
+        <div class="ai"><svg class="ic"><use href="#i-archive"/></svg></div>
+        <div class="at">镜像备份</div><div class="ad">完整镜像 + 增量更新 + 完整性校验</div>
+      </button>
+      <button class="app c-purple" onclick="switchTab('sync')">
+        <div class="ai"><svg class="ic"><use href="#i-sync"/></svg></div>
+        <div class="at">组内同步</div><div class="ad">主平台单向推送到同公司其他平台</div>
+      </button>
+      <button class="app c-amber" onclick="openTool('verify')">
+        <div class="ai"><svg class="ic"><use href="#i-shield"/></svg></div>
+        <div class="at">恢复演练</div><div class="ad">校验备份镜像能否正常恢复</div>
+      </button>
+      <button class="app c-rose" onclick="openTool('metadata')">
+        <div class="ai"><svg class="ic"><use href="#i-layers"/></svg></div>
+        <div class="at">元数据快照</div><div class="ad">issue / PR / 标签的 JSON 快照</div>
+      </button>
+      <button class="app c-slate" onclick="openTool('history')">
+        <div class="ai"><svg class="ic"><use href="#i-history"/></svg></div>
+        <div class="at">历史记录</div><div class="ad">查看备份与同步的历史任务</div>
+      </button>
+      <button class="app c-blue" onclick="openTool('groups')">
+        <div class="ai"><svg class="ic"><use href="#i-users"/></svg></div>
+        <div class="at">分组管理</div><div class="ad">按公司管理账号分组</div>
+      </button>
+      <button class="app c-teal" onclick="openAdd()">
+        <div class="ai"><svg class="ic"><use href="#i-plus"/></svg></div>
+        <div class="at">添加账号</div><div class="ad">接入新的平台账号与环境变量</div>
+      </button>
     </div>
 
+    <div class="tipbar">
+      <svg class="ic"><use href="#i-warn"/></svg>
+      <div>首次使用：先在 Windows 用户环境变量里配好 token（如 <b>COMPANY1_GITHUB_TOKEN</b>），再到这里添加账号。测试同步/备份时建议先用「仅公开仓库」。</div>
+    </div>
+  </div>
+
+  <!-- ============ 仓库管理 ============ -->
+  <div class="tabpane" id="paneMgr">
     <div class="section">
       <div class="section-hd">
-        <h2>发起组内同步</h2>
-        <span class="hint">源账号的内容推送到同公司其他平台 · 严格禁止跨组</span>
+        <h2>已配置账号</h2>
+        <span class="hint">token 从环境变量读取，仅显示脱敏信息</span>
       </div>
-      <div class="panel" style="padding:18px">
+      <div class="grid" id="accountGrid"></div>
+    </div>
+    <div class="section">
+      <div class="section-hd">
+        <h2>仓库列表</h2>
+        <span class="hint" id="repoMeta">先在上面点「查看仓库」</span>
+      </div>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="seg" id="filterSeg">
+            <button data-f="all" class="on">全部</button>
+            <button data-f="private">私密</button>
+            <button data-f="public">公开</button>
+          </div>
+          <input type="text" id="search" placeholder="搜索仓库名..." oninput="renderRepos()">
+          <div class="spacer"></div>
+          <span class="hint" id="count"></span>
+        </div>
+        <div id="repoArea">
+          <div class="empty"><div class="big">还没有加载仓库</div>点击某个账号的「查看仓库」按钮</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 镜像备份 ============ -->
+  <div class="tabpane" id="paneBackup">
+    <div class="stats" id="bkStats">
+      <div class="stat"><div class="k">本地镜像</div><div class="v" id="stMirrors">0</div></div>
+      <div class="stat"><div class="k">Git refs 总数</div><div class="v" id="stRefs">0</div></div>
+      <div class="stat"><div class="k">历史备份次数</div><div class="v" id="stHistory">0</div></div>
+    </div>
+    <div class="section">
+      <div class="section-hd">
+        <h2>发起备份</h2>
+        <span class="hint">git clone --mirror 完整镜像，再次运行自动增量更新</span>
+      </div>
+      <div class="panel pad">
         <div class="bkform">
-          <div class="field">
-            <label>公司分组</label>
-            <select id="syGroup" onchange="onSyncGroupChange()"></select>
-            <div class="tip">一个分组=一家公司，源和目标必须同组</div>
-          </div>
-          <div class="field">
-            <label>源账号（主平台，内容从这里来）</label>
-            <select id="sySource" onchange="onSyncSourceChange()"></select>
-          </div>
-          <div class="field">
-            <label>目标账号（同步到这里）</label>
-            <select id="syTarget"></select>
-            <div class="tip" id="syTargetTip">仅列出同组且不同于源账号的平台</div>
-          </div>
-          <div class="field">
-            <label>仓库范围</label>
-            <select id="syScope">
+          <div class="field"><label>选择账号</label><select id="bkAccount"></select></div>
+          <div class="field"><label>备份范围</label>
+            <select id="bkScope">
               <option value="public">仅公开仓库</option>
               <option value="all">全部（含私密）</option>
               <option value="private">仅私密仓库</option>
             </select>
             <div class="tip">测试时保持「仅公开仓库」</div>
           </div>
-          <div class="field">
-            <label>仓库名包含（可选，逗号分隔）</label>
-            <input type="text" id="syKeyword" placeholder="例如：freellm,geo">
-          </div>
-          <div class="field">
-            <label>排除仓库（可选，逗号分隔）</label>
-            <input type="text" id="syExclude" placeholder="例如：test,demo">
-          </div>
+          <div class="field"><label>仓库名包含（可选，逗号分隔）</label>
+            <input type="text" id="bkKeyword" placeholder="例如：freellm,geo"></div>
+          <div class="field"><label>排除仓库（可选，逗号分隔）</label>
+            <input type="text" id="bkExclude" placeholder="例如：test,demo"></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <label class="chk"><input type="checkbox" id="bkVerify" checked> 备份后完整性校验（fsck）</label>
+          <label class="chk"><input type="checkbox" id="bkMeta"> 保存元数据快照（issue/PR）</label>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn primary" onclick="startBackup()">开始备份</button>
+          <span class="hint" id="bkSelected">选好账号后显示将备份的仓库数</span>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-hd"><h2>备份任务</h2>
+        <button class="btn sm" onclick="loadJobs()"><svg class="ic"><use href="#i-refresh"/></svg>刷新</button></div>
+      <div id="jobList"><div class="empty"><div class="big">还没有备份任务</div>上面选账号开始一次备份</div></div>
+    </div>
+  </div>
+
+  <!-- ============ 组内同步 ============ -->
+  <div class="tabpane" id="paneSync">
+    <div class="stat-sync">
+      <div class="stat"><div class="k">分组数</div><div class="v" id="stGroups">0</div></div>
+      <div class="stat"><div class="k">本地同步暂存镜像</div><div class="v" id="stStaging">0</div></div>
+    </div>
+    <div class="section">
+      <div class="section-hd">
+        <h2>发起组内同步</h2>
+        <span class="hint">源账号的内容推送到同公司其他平台 · 严格禁止跨组</span>
+      </div>
+      <div class="panel pad">
+        <div class="bkform">
+          <div class="field"><label>公司分组</label><select id="syGroup" onchange="onSyncGroupChange()"></select>
+            <div class="tip">一个分组=一家公司，源和目标必须同组</div></div>
+          <div class="field"><label>源账号（主平台，内容从这里来）</label>
+            <select id="sySource" onchange="onSyncSourceChange()"></select></div>
+          <div class="field"><label>目标账号（同步到这里）</label><select id="syTarget"></select>
+            <div class="tip" id="syTargetTip">仅列出同组且不同于源账号的平台</div></div>
+          <div class="field"><label>仓库范围</label>
+            <select id="syScope">
+              <option value="public">仅公开仓库</option>
+              <option value="all">全部（含私密）</option>
+              <option value="private">仅私密仓库</option>
+            </select>
+            <div class="tip">测试时保持「仅公开仓库」</div></div>
+          <div class="field"><label>仓库名包含（可选，逗号分隔）</label>
+            <input type="text" id="syKeyword" placeholder="例如：freellm,geo"></div>
+          <div class="field"><label>排除仓库（可选，逗号分隔）</label>
+            <input type="text" id="syExclude" placeholder="例如：test,demo"></div>
         </div>
         <div class="flow" id="syFlow">
           <div class="node"><div class="lbl">源</div><div class="val" id="syFlowSrc">未选择</div></div>
@@ -279,69 +427,52 @@
         </div>
       </div>
     </div>
-
     <div class="section">
-      <div class="section-hd">
-        <h2>同步任务</h2>
-        <button class="btn sm" onclick="loadSyncJobs()">刷新</button>
-      </div>
+      <div class="section-hd"><h2>同步任务</h2>
+        <button class="btn sm" onclick="loadSyncJobs()"><svg class="ic"><use href="#i-refresh"/></svg>刷新</button></div>
       <div id="syncJobList"><div class="empty"><div class="big">还没有同步任务</div>上面选账号开始一次同步</div></div>
     </div>
   </div>
 
-  <div class="tabpane" id="paneBackup">
-    <div class="stats" id="bkStats">
-      <div class="stat"><div class="k">本地镜像</div><div class="v" id="stMirrors">0</div></div>
-      <div class="stat"><div class="k">Git refs 总数</div><div class="v" id="stRefs">0</div></div>
-      <div class="stat"><div class="k">历史备份次数</div><div class="v" id="stHistory">0</div></div>
-    </div>
-
-    <div class="section">
-      <div class="section-hd">
-        <h2>发起备份</h2>
-        <span class="hint">git clone --mirror 完整镜像，再次运行自动增量更新</span>
-      </div>
-      <div class="panel" style="padding:18px">
+  <!-- ============ 工具箱 ============ -->
+  <div class="tabpane" id="paneTools">
+    <div class="section" id="tool-verify" style="margin-top:0">
+      <div class="section-hd"><h2>恢复演练</h2><span class="hint">校验已备份镜像的完整性</span></div>
+      <div class="panel pad">
         <div class="bkform">
-          <div class="field">
-            <label>选择账号</label>
-            <select id="bkAccount"></select>
-          </div>
-          <div class="field">
-            <label>备份范围</label>
-            <select id="bkScope">
-              <option value="public">仅公开仓库</option>
-              <option value="all">全部（含私密）</option>
-              <option value="private">仅私密仓库</option>
-            </select>
-            <div class="tip">测试时保持「仅公开仓库」</div>
-          </div>
-          <div class="field">
-            <label>仓库名包含（可选，逗号分隔）</label>
-            <input type="text" id="bkKeyword" placeholder="例如：freellm,geo">
-          </div>
-          <div class="field">
-            <label>排除仓库（可选，逗号分隔）</label>
-            <input type="text" id="bkExclude" placeholder="例如：test,demo">
-          </div>
+          <div class="field"><label>所属账号</label><select id="vfAccount" onchange="fillVfRepos()"></select></div>
+          <div class="field"><label>仓库（完整名，如 owner/repo）</label>
+            <input type="text" id="vfRepo" placeholder="可从备份历史里复制仓库名"></div>
         </div>
         <div class="row" style="margin-top:14px">
-          <label class="chk"><input type="checkbox" id="bkVerify" checked> 备份后完整性校验（fsck）</label>
-          <label class="chk"><input type="checkbox" id="bkMeta"> 保存元数据快照（issue/PR）</label>
+          <button class="btn primary" onclick="runVerify()">开始校验</button>
+          <span class="hint" id="vfHint">选择账号并填写仓库名</span>
         </div>
-        <div class="row" style="margin-top:14px">
-          <button class="btn primary" onclick="startBackup()">开始备份</button>
-          <span class="hint" id="bkSelected">选好账号后显示将备份的仓库数</span>
-        </div>
+        <div id="vfResult"></div>
       </div>
     </div>
 
-    <div class="section">
-      <div class="section-hd">
-        <h2>备份任务</h2>
-        <button class="btn sm" onclick="loadJobs()">刷新</button>
+    <div class="section" id="tool-metadata">
+      <div class="section-hd"><h2>元数据快照</h2>
+        <button class="btn sm" onclick="loadMetadata()"><svg class="ic"><use href="#i-refresh"/></svg>刷新</button></div>
+      <div class="panel"><div id="metaArea"><div class="empty"><div class="big">还没有元数据快照</div>备份时勾选「保存元数据快照」即可生成</div></div></div>
+    </div>
+
+    <div class="section" id="tool-history">
+      <div class="section-hd"><h2>历史记录</h2>
+        <div class="seg" id="histSeg"><button data-h="backup" class="on">备份</button><button data-h="sync">同步</button></div></div>
+      <div class="panel"><div id="histArea"><div class="empty">加载中…</div></div></div>
+    </div>
+
+    <div class="section" id="tool-groups">
+      <div class="section-hd"><h2>分组管理</h2><span class="hint">一个分组对应一家公司</span></div>
+      <div class="panel pad">
+        <div class="row">
+          <input type="text" id="newGroup" placeholder="输入公司/分组名称">
+          <button class="btn primary" onclick="addGroup()">新建分组</button>
+        </div>
+        <div id="groupArea" style="margin-top:16px"></div>
       </div>
-      <div id="jobList"><div class="empty"><div class="big">还没有备份任务</div>上面选账号开始一次备份</div></div>
     </div>
   </div>
 
@@ -356,37 +487,23 @@
   <div class="modal">
     <h3>添加账号</h3>
     <div class="desc">填写信息，token 通过环境变量提供，此处不填 token。</div>
-    <div class="field">
-      <label>公司 / 分组</label>
+    <div class="field"><label>公司 / 分组</label>
       <input type="text" id="f_company" list="groupList" placeholder="例如：驰佑（同名的账号会自动归到一组）">
-      <datalist id="groupList"></datalist>
-    </div>
-    <div class="field">
-      <label>平台账号 owner（用于目标仓库地址）</label>
-      <input type="text" id="f_owner" placeholder="例如：zhibushi001，留空则用备注">
-    </div>
-    <div class="field">
-      <label>代码平台</label>
+      <datalist id="groupList"></datalist></div>
+    <div class="field"><label>平台账号 owner（用于目标仓库地址）</label>
+      <input type="text" id="f_owner" placeholder="例如：zhibushi001，留空则用备注"></div>
+    <div class="field"><label>代码平台</label>
       <select id="f_platform" onchange="toggleBase()">
-        <option value="github">GitHub</option>
-        <option value="gitee">Gitee</option>
-        <option value="gitlab">GitLab</option>
-        <option value="bitbucket">Bitbucket</option>
-      </select>
-    </div>
-    <div class="field" id="baseWrap" style="display:none">
-      <label>GitLab 地址（自建填完整域名）</label>
-      <input type="text" id="f_base" placeholder="https://gitlab.com">
-    </div>
-    <div class="field">
-      <label>环境变量名</label>
+        <option value="github">GitHub</option><option value="gitee">Gitee</option>
+        <option value="gitlab">GitLab</option><option value="bitbucket">Bitbucket</option>
+      </select></div>
+    <div class="field" id="baseWrap" style="display:none"><label>GitLab 地址（自建填完整域名）</label>
+      <input type="text" id="f_base" placeholder="https://gitlab.com"></div>
+    <div class="field"><label>环境变量名</label>
       <input type="text" id="f_env" placeholder="例如：COMPANY2_GITHUB_TOKEN">
-      <div class="tip">先用脚本或直接 setx 配置好这个环境变量，再重启本程序。</div>
-    </div>
-    <div class="field">
-      <label>备注（可选）</label>
-      <input type="text" id="f_label" placeholder="例如：公司主账号">
-    </div>
+      <div class="tip">先用脚本或直接 setx 配置好这个环境变量，再重启本程序。</div></div>
+    <div class="field"><label>备注（可选）</label>
+      <input type="text" id="f_label" placeholder="例如：公司主账号"></div>
     <div class="modal-actions">
       <button class="btn" onclick="closeAdd()">取消</button>
       <button class="btn primary" onclick="submitAdd()">保存</button>
@@ -400,6 +517,8 @@
 let accounts = [];
 let repos = [];
 let curFilter = "all";
+let allGroups = [];
+let curHist = "backup";
 
 function toast(msg, err){
   const t = document.getElementById("toast");
@@ -408,11 +527,29 @@ function toast(msg, err){
   clearTimeout(t._t);
   t._t = setTimeout(()=>t.className="toast", 2600);
 }
-
 async function api(path, body){
   const opt = body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {};
   const r = await fetch(path, opt);
   return await r.json();
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function escAttr(s){ return esc(s); }
+function debounce(fn, ms){
+  let t=null;
+  return function(...a){ clearTimeout(t); t=setTimeout(()=>fn.apply(this,a), ms); };
+}
+
+// ---------- 主界面 ----------
+async function loadHomeStats(){
+  const r = await api("/api/accounts");
+  accounts = r.accounts || [];
+  allGroups = r.groups || [];
+  document.getElementById("hAccounts").textContent = accounts.length;
+  document.getElementById("hGroups").textContent = allGroups.length;
+  const b = await api("/api/backup/stats");
+  document.getElementById("hMirrors").textContent = b.mirrors || 0;
+  const h = await api("/api/backup/history");
+  document.getElementById("hBackups").textContent = (h.history||[]).length;
 }
 
 async function loadAccounts(){
@@ -422,8 +559,8 @@ async function loadAccounts(){
   renderAccounts();
   fillBackupAccounts();
   fillSyncGroups();
+  fillVfAccounts();
 }
-
 function fillBackupAccounts(){
   const sel = document.getElementById("bkAccount");
   const prev = sel.value;
@@ -433,8 +570,6 @@ function fillBackupAccounts(){
   if(prev && accounts.some(a=>a.id===prev)) sel.value = prev;
   previewSelected();
 }
-
-// 按 scope/关键词/排除 过滤仓库（备份与同步共用）
 function filterByOptions(repos, scope, kw, ex){
   const kws = (kw||"").split(",").map(k=>k.trim().toLowerCase()).filter(Boolean);
   const exs = (ex||"").split(",").map(k=>k.trim().toLowerCase()).filter(Boolean);
@@ -448,12 +583,7 @@ function filterByOptions(repos, scope, kw, ex){
   });
 }
 
-// 输入防抖：避免每次敲键盘都全量拉一次仓库 API
-function debounce(fn, ms){
-  let t=null;
-  return function(...a){ clearTimeout(t); t=setTimeout(()=>fn.apply(this,a), ms); };
-}
-
+// ---------- 仓库管理 ----------
 async function previewSelected(){
   const id = document.getElementById("bkAccount").value;
   const el = document.getElementById("bkSelected");
@@ -466,14 +596,12 @@ async function previewSelected(){
   const list = filterByOptions(r.repos, scope, kw, ex);
   el.textContent = `将备份 ${list.length} 个仓库（该账号共 ${r.total} 个）`;
 }
-
 function renderAccounts(){
   const g = document.getElementById("accountGrid");
   if(!accounts.length){
     g.innerHTML = '<div class="empty">还没有账号，点右上角「添加账号」</div>';
     return;
   }
-  // 按分组归类
   const groupsMap = {};
   accounts.forEach(a=>{
     const key = a.groupId || ("g_" + (a.company||a.platform||"default"));
@@ -487,13 +615,10 @@ function renderAccounts(){
         : '<span class="badge unknown">未验证</span>';
       const plat = (a.platform||"").toLowerCase();
       return `<div class="card">
-        <div class="card-top">
-          <div>
-            <div class="plat"><span class="dot ${plat}"></span>${esc(a.platform||"")}</div>
-            <div class="company">${esc(a.company||"")}${a.label?" · "+esc(a.label):""}</div>
-          </div>
-          ${badge}
-        </div>
+        <div class="card-top"><div>
+          <div class="plat"><span class="dot ${plat}"></span>${esc(a.platform||"")}</div>
+          <div class="company">${esc(a.company||"")}${a.label?" · "+esc(a.label):""}</div>
+        </div>${badge}</div>
         <div class="kv">
           <div class="k">账号</div><div class="v">${esc(a.user || a.label || "—")}</div>
           <div class="k">变量名</div><div class="v">${esc(a.envVar)}</div>
@@ -512,7 +637,6 @@ function renderAccounts(){
     </div>`;
   }).join("");
 }
-
 async function verify(id){
   toast("正在验证...");
   const r = await api("/api/verify", {id});
@@ -520,7 +644,6 @@ async function verify(id){
   else{ toast(r.message, true); }
   await loadAccounts();
 }
-
 async function getRepos(id){
   const acc = accounts.find(a=>a.id===id);
   toast("正在读取仓库...");
@@ -532,14 +655,12 @@ async function getRepos(id){
   toast("读取到 " + r.total + " 个仓库");
   renderRepos();
 }
-
 async function delAccount(id){
   if(!confirm("确定删除这个账号配置吗？（不会删除环境变量里的 token）")) return;
   await api("/api/accounts/delete", {id});
   toast("已删除");
   await loadAccounts();
 }
-
 function renderRepos(){
   const kw = (document.getElementById("search").value||"").toLowerCase().trim();
   const list = repos.filter(r=>{
@@ -567,7 +688,6 @@ function renderRepos(){
     <thead><tr><th>仓库</th><th>可见性</th><th>语言</th><th>更新</th></tr></thead>
     <tbody>${rows}</tbody></table>`;
 }
-
 function openAdd(){
   document.getElementById("groupList").innerHTML = (allGroups||[]).map(g=>
     `<option value="${esc(g.name)}"></option>`).join("");
@@ -593,28 +713,11 @@ async function submitAdd(){
   else toast(r.message, true);
 }
 
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function escAttr(s){ return esc(s); }
-
-document.getElementById("filterSeg").addEventListener("click", e=>{
-  if(e.target.tagName!=="BUTTON") return;
-  document.querySelectorAll("#filterSeg button").forEach(b=>b.classList.remove("on"));
-  e.target.classList.add("on");
-  curFilter = e.target.dataset.f;
-  renderRepos();
-});
-document.getElementById("addMask").addEventListener("click", e=>{
-  if(e.target.id==="addMask") closeAdd();
-});
-
 // ---------- 组内同步 ----------
-let allGroups = [];
 let syncPollTimer = null;
-
 function fillSyncGroups(){
   const sel = document.getElementById("syGroup");
   const prev = sel.value;
-  // 只保留至少有 2 个不同平台账号的分组（否则无法组内同步）
   const usable = allGroups.filter(g=>{
     const accs = accounts.filter(a=>(a.groupId||"")===g.id);
     return accs.length >= 2;
@@ -630,7 +733,6 @@ function fillSyncGroups(){
   if(prev && usable.some(g=>g.id===prev)) sel.value = prev;
   onSyncGroupChange();
 }
-
 function onSyncGroupChange(){
   const gid = document.getElementById("syGroup").value;
   const accs = accounts.filter(a=>(a.groupId||"")===gid);
@@ -640,7 +742,6 @@ function onSyncGroupChange(){
   if(prev && accs.some(a=>a.id===prev)) document.getElementById("sySource").value = prev;
   onSyncSourceChange();
 }
-
 function onSyncSourceChange(){
   const gid = document.getElementById("syGroup").value;
   const sid = document.getElementById("sySource").value;
@@ -653,7 +754,6 @@ function onSyncSourceChange(){
   updateFlow();
   previewSyncSelected();
 }
-
 function updateFlow(){
   const sid = document.getElementById("sySource").value;
   const tid = document.getElementById("syTarget").value;
@@ -662,7 +762,6 @@ function updateFlow(){
   document.getElementById("syFlowSrc").textContent = s ? (s.platform+" · "+(s.label||s.company)) : "未选择";
   document.getElementById("syFlowDst").textContent = t ? (t.platform+" · "+(t.label||t.company)) : "未选择";
 }
-
 async function previewSyncSelected(){
   const sid = document.getElementById("sySource").value;
   const tid = document.getElementById("syTarget").value;
@@ -676,7 +775,6 @@ async function previewSyncSelected(){
   const list = filterByOptions(r.repos, scope, kw, ex);
   el.textContent = `将同步 ${list.length} 个仓库（源账号共 ${r.total} 个）`;
 }
-
 async function startSync(){
   const sourceId = document.getElementById("sySource").value;
   const targetId = document.getElementById("syTarget").value;
@@ -695,7 +793,6 @@ async function startSync(){
   loadSyncJobs();
   if(!syncPollTimer) syncPollTimer = setInterval(loadSyncJobs, 1500);
 }
-
 async function loadSyncJobs(){
   const r = await api("/api/sync/jobs");
   const jobs = r.jobs || [];
@@ -721,14 +818,12 @@ async function loadSyncJobs(){
       <div class="jobhd"><span class="who">${esc(j.source)} → ${esc(j.target)}</span>${st}</div>
       <div class="prog"><i style="width:${pct}%"></i></div>
       <div class="hint">分组 ${esc(j.group)} · ${j.done}/${j.total} · 开始于 ${esc(j.created)}</div>
-      ${results}
-      <div class="logbox">${logs||'<span class="info">等待日志…</span>'}</div>
+      ${results}<div class="logbox">${logs||'<span class="info">等待日志…</span>'}</div>
     </div>`;
   }).join("");
   if(!jobs.some(j=>j.state==="running") && syncPollTimer){ clearInterval(syncPollTimer); syncPollTimer=null; }
   loadSyncStats();
 }
-
 async function loadSyncStats(){
   const gr = await api("/api/groups");
   document.getElementById("stGroups").textContent = (gr.groups||[]).length;
@@ -736,9 +831,8 @@ async function loadSyncStats(){
   document.getElementById("stStaging").textContent = s.staging||0;
 }
 
-// ---------- 备份与镜像 ----------
+// ---------- 备份 ----------
 let pollTimer = null;
-
 async function startBackup(){
   const id = document.getElementById("bkAccount").value;
   if(!id){ toast("请先选择账号", true); return; }
@@ -758,7 +852,6 @@ async function startBackup(){
   loadJobs();
   if(!pollTimer) pollTimer = setInterval(loadJobs, 1500);
 }
-
 async function loadJobs(){
   const r = await api("/api/backup/jobs");
   const jobs = r.jobs || [];
@@ -784,14 +877,12 @@ async function loadJobs(){
       <div class="jobhd"><span class="who">${esc(j.account)} · ${esc(j.platform)}</span>${st}</div>
       <div class="prog"><i style="width:${pct}%"></i></div>
       <div class="hint">${j.done} / ${j.total} · 开始于 ${esc(j.created)}</div>
-      ${results}
-      <div class="logbox">${logs||'<span class="info">等待日志…</span>'}</div>
+      ${results}<div class="logbox">${logs||'<span class="info">等待日志…</span>'}</div>
     </div>`;
   }).join("");
   if(!jobs.some(j=>j.state==="running") && pollTimer){ clearInterval(pollTimer); pollTimer=null; }
   loadBkStats();
 }
-
 async function loadBkStats(){
   const r = await api("/api/backup/stats");
   document.getElementById("stMirrors").textContent = r.mirrors||0;
@@ -800,18 +891,146 @@ async function loadBkStats(){
   document.getElementById("stHistory").textContent = (h.history||[]).length;
 }
 
+// ---------- 工具箱：恢复演练 ----------
+function fillVfAccounts(){
+  const sel = document.getElementById("vfAccount");
+  const prev = sel.value;
+  sel.innerHTML = accounts.map(a=>
+    `<option value="${a.id}">${esc(a.company||a.platform)} · ${esc(a.platform)}</option>`).join("");
+  if(prev && accounts.some(a=>a.id===prev)) sel.value = prev;
+  fillVfRepos();
+}
+function fillVfRepos(){
+  const id = document.getElementById("vfAccount").value;
+  const acc = accounts.find(a=>a.id===id);
+  const hint = document.getElementById("vfHint");
+  if(acc) hint.textContent = `所属账号：${acc.company||""} · ${acc.platform}，填写该账号下已备份的仓库名`;
+}
+async function runVerify(){
+  const id = document.getElementById("vfAccount").value;
+  const repo = document.getElementById("vfRepo").value.trim();
+  const acc = accounts.find(a=>a.id===id);
+  if(!acc || !repo){ toast("请选择账号并填写仓库名", true); return; }
+  toast("正在校验…");
+  const r = await api("/api/backup/verify", {
+    repo, company: acc.company||"", platform: acc.platform||"github"
+  });
+  const box = document.getElementById("vfResult");
+  if(r.ok){
+    box.innerHTML = `<div class="verify-res ok">
+      <div style="font-weight:600;color:var(--ok)">✓ 校验通过，镜像可正常恢复</div>
+      <div class="chips">
+        <div class="chip">refs <b>${esc(r.refs)}</b></div>
+        <div class="chip">路径 <b>${esc(r.dest)}</b></div>
+      </div></div>`;
+    toast("校验通过");
+  } else {
+    box.innerHTML = `<div class="verify-res bad">
+      <div style="font-weight:600;color:var(--bad)">✗ 校验失败</div>
+      <div class="hint" style="margin-top:6px">${esc(r.message||"镜像不存在或损坏")}</div></div>`;
+    toast("校验失败", true);
+  }
+}
+
+// ---------- 工具箱：元数据快照 ----------
+async function loadMetadata(){
+  const r = await api("/api/backup/metadata");
+  const items = r.items || [];
+  const area = document.getElementById("metaArea");
+  if(!items.length){
+    area.innerHTML = '<div class="empty"><div class="big">还没有元数据快照</div>备份时勾选「保存元数据快照」即可生成</div>';
+    return;
+  }
+  area.innerHTML = `<table>
+    <thead><tr><th>仓库</th><th>平台</th><th>issues</th><th>PR</th><th>标签</th><th>采集时间</th></tr></thead>
+    <tbody>${items.map(m=>`<tr>
+      <td class="name">${esc(m.repo)}</td>
+      <td>${esc(m.platform)}</td>
+      <td>${esc(m.issues)}</td><td>${esc(m.pulls)}</td><td>${esc(m.labels)}</td>
+      <td class="date">${esc(m.captured)}</td>
+    </tr>`).join("")}</tbody></table>`;
+}
+
+// ---------- 工具箱：历史记录 ----------
+async function loadHistory(){
+  const path = curHist==="backup" ? "/api/backup/history" : "/api/sync/history";
+  const r = await api(path);
+  const items = r.history || [];
+  const area = document.getElementById("histArea");
+  if(!items.length){
+    area.innerHTML = `<div class="empty"><div class="big">还没有${curHist==="backup"?"备份":"同步"}历史</div>运行一次任务后这里会记录</div>`;
+    return;
+  }
+  const cols = curHist==="backup"
+    ? ["时间","账号","平台","仓库数","成功","失败"]
+    : ["时间","源 → 目标","分组","仓库数","成功","失败"];
+  const rows = items.map(h=> curHist==="backup"
+    ? `<tr><td class="date">${esc(h.at)}</td><td>${esc(h.account)}</td><td>${esc(h.platform)}</td>
+       <td>${esc(h.total)}</td><td style="color:var(--ok)">${esc(h.ok)}</td><td style="color:var(--bad)">${esc(h.failed)}</td></tr>`
+    : `<tr><td class="date">${esc(h.at)}</td><td>${esc(h.source)} → ${esc(h.target)}</td><td>${esc(h.group)}</td>
+       <td>${esc(h.total)}</td><td style="color:var(--ok)">${esc(h.ok)}</td><td style="color:var(--bad)">${esc(h.failed)}</td></tr>`
+  ).join("");
+  area.innerHTML = `<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// ---------- 工具箱：分组管理 ----------
+async function loadGroups(){
+  const r = await api("/api/groups");
+  const groups = r.groups || [];
+  const area = document.getElementById("groupArea");
+  if(!groups.length){ area.innerHTML = '<div class="hint">暂无分组</div>'; return; }
+  area.innerHTML = groups.map(g=>{
+    const n = accounts.filter(a=>(a.groupId||"")===g.id).length;
+    return `<div class="grouphd"><span class="gdot"></span>${esc(g.name)}
+      <span class="gcount">${n} 个账号</span></div>`;
+  }).join("");
+}
+async function addGroup(){
+  const name = document.getElementById("newGroup").value.trim();
+  if(!name){ toast("请输入分组名称", true); return; }
+  const r = await api("/api/groups/add", {name});
+  if(r.ok){ document.getElementById("newGroup").value=""; toast("已新建分组"); await loadAccounts(); loadGroups(); }
+  else toast(r.message, true);
+}
+
+// ---------- 导航 ----------
 function switchTab(t){
   document.querySelectorAll("#mainTabs button").forEach(b=>b.classList.toggle("on", b.dataset.t===t));
-  document.getElementById("paneMgr").classList.toggle("on", t==="mgr");
-  document.getElementById("paneSync").classList.toggle("on", t==="sync");
-  document.getElementById("paneBackup").classList.toggle("on", t==="backup");
+  ["home","mgr","backup","sync","tools"].forEach(k=>
+    document.getElementById("pane"+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle("on", k===t));
+  if(t==="home") loadHomeStats();
   if(t==="backup"){ loadBkStats(); loadJobs(); }
   if(t==="sync"){ loadSyncStats(); loadSyncJobs(); }
+  if(t==="tools"){ loadGroups(); loadMetadata(); loadHistory(); fillVfAccounts(); }
+}
+function openTool(which){
+  switchTab("tools");
+  setTimeout(()=>{
+    const el = document.getElementById("tool-"+which);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }, 60);
 }
 
 document.getElementById("mainTabs").addEventListener("click", e=>{
+  const b = e.target.closest("button");
+  if(b) switchTab(b.dataset.t);
+});
+document.getElementById("filterSeg").addEventListener("click", e=>{
   if(e.target.tagName!=="BUTTON") return;
-  switchTab(e.target.dataset.t);
+  document.querySelectorAll("#filterSeg button").forEach(b=>b.classList.remove("on"));
+  e.target.classList.add("on");
+  curFilter = e.target.dataset.f;
+  renderRepos();
+});
+document.getElementById("histSeg").addEventListener("click", e=>{
+  if(e.target.tagName!=="BUTTON") return;
+  document.querySelectorAll("#histSeg button").forEach(b=>b.classList.remove("on"));
+  e.target.classList.add("on");
+  curHist = e.target.dataset.h;
+  loadHistory();
+});
+document.getElementById("addMask").addEventListener("click", e=>{
+  if(e.target.id==="addMask") closeAdd();
 });
 const previewSelectedDebounced = debounce(previewSelected, 350);
 const previewSyncDebounced = debounce(previewSyncSelected, 350);
@@ -827,8 +1046,7 @@ const previewSyncDebounced = debounce(previewSyncSelected, 350);
 });
 
 loadAccounts();
-loadBkStats();
-loadSyncStats();
+loadHomeStats();
 </script>
 </body>
 </html>
