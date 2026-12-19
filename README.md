@@ -34,9 +34,11 @@
 
 ### 方式一：直接运行 exe（推荐）
 
-1. 从 [Releases](../../releases) 下载 `CodeVault.exe`，放到任意文件夹
+1. 从 [Releases](https://github.com/zhibushi001/codevault/releases/latest) 下载 `CodeVault.exe`，放到任意文件夹
 2. 双击运行，弹出独立桌面窗口
 3. 首次运行会在 exe 旁边生成 `CodeVaultData` 文件夹，用于存放配置和备份
+
+> 需要 Windows 10+ 和 Edge WebView2 运行时（Win10 1803+ 通常已自带）。
 
 ### 方式二：源码运行
 
