@@ -1,0 +1,17 @@
+{
+  "groups": [
+    {"id": "g_example", "name": "示例公司"}
+  ],
+  "accounts": [
+    {
+      "id": "示例ID",
+      "groupId": "g_example",
+      "company": "示例公司",
+      "platform": "github",
+      "envVar": "EXAMPLE_GITHUB_TOKEN",
+      "label": "示例账号名",
+      "owner": "示例账号名",
+      "baseUrl": ""
+    }
+  ]
+}
